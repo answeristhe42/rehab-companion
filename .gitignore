@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+
+# 构建产物与缓存
+dev-dist
+*.log
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea
