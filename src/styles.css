@@ -445,6 +445,28 @@ textarea {
   margin-bottom: 8px;
 }
 
+.exercise-item .cues {
+  margin: 8px 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--slate-700);
+  line-height: 1.6;
+}
+
+.exercise-item .cues li {
+  margin-bottom: 4px;
+}
+
+.exercise-item .precautions {
+  font-size: 12.5px;
+  color: #92400e;
+  background: var(--amber-50);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
 .exercise-item .meta {
   font-size: 12px;
   color: var(--muted);

@@ -100,8 +100,9 @@ export function evaluateCase(input: CaseInput): CaseResult {
     stage: m.stage,
     dosage: m.dosage,
     sourceTag: m.sourceTag,
-    awemeId: m.awemeId,
-    videoUrl: m.videoUrl,
+    cues: m.cues,
+    precautions: m.precautions,
+    demoSearch: m.demoSearch,
     confidence: m.confidence,
   }));
 
@@ -128,8 +129,7 @@ export function evaluateCase(input: CaseInput): CaseResult {
     evidence: materials.map((m) => ({
       id: m.id,
       title: m.title,
-      awemeId: m.awemeId,
-      videoUrl: m.videoUrl,
+      demoSearch: m.demoSearch,
       sourceTag: m.sourceTag,
       confidence: m.confidence,
     })),

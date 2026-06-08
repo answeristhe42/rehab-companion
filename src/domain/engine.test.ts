@@ -54,8 +54,9 @@ describe("evaluateCase 正常训练路径", () => {
   it("方案项均带可追溯证据", () => {
     const result = evaluateCase(makeInput("hip"));
     for (const item of result.plan.items) {
-      expect(item.awemeId).toBeTruthy();
-      expect(item.videoUrl).toMatch(/^https?:\/\//);
+      expect(item.demoSearch).toBeTruthy();
+      expect(item.cues.length).toBeGreaterThan(0);
+      expect(item.precautions).toBeTruthy();
       expect(item.confidence).toBeGreaterThan(0);
     }
   });

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import type { RehabCase, ReassessmentAction } from "@/domain/types";
-import { REGION_LABELS, SEVERITY_LABELS, FOCUS_LABELS } from "@/domain/types";
+import { REGION_LABELS, SEVERITY_LABELS, FOCUS_LABELS, douyinSearchUrl } from "@/domain/types";
 import { store, useCases } from "@/app/store";
 
 interface Props {
@@ -103,21 +103,30 @@ export function ResultPage({ caseId, onBack }: Props) {
       ) : (
         <div class="card">
           <div class="card-title">训练计划</div>
-          <div class="card-subtitle">每条动作均附可追溯视频来源</div>
+          <div class="card-subtitle">按动作要领练习，注意安全提示</div>
           {plan.items.map((item) => (
             <div key={item.evidenceId} class="exercise-item">
               <h4>
                 {item.title}
                 <span class="badge badge-pending">
-                  {item.sourceTag === "custom_verified" ? "严格审核" : "暂定验证"}
+                  {item.sourceTag === "custom_verified" ? "基础稳妥" : "进阶"}
                 </span>
               </h4>
               <div class="dosage">{item.dosage}</div>
+              <ol class="cues">
+                {item.cues.map((cue, i) => (
+                  <li key={i}>{cue}</li>
+                ))}
+              </ol>
+              <div class="precautions">⚠️ {item.precautions}</div>
               <div class="meta">
                 <span>目标：{FOCUS_LABELS[item.focus]}</span>
-                <span>置信度 {(item.confidence * 100).toFixed(0)}%</span>
-                <a href={item.videoUrl} target="_blank" rel="noopener noreferrer">
-                  查看示范 ↗
+                <a
+                  href={douyinSearchUrl(item.demoSearch)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  搜索示范视频 ↗
                 </a>
               </div>
             </div>

@@ -14,7 +14,7 @@ export type Focus = "stability" | "mobility" | "strength" | "chain";
 /** 训练阶段，由轻到重。 */
 export type Stage = "protect" | "early" | "support" | "progression";
 
-/** 素材来源可信层级。strict 为人工严格审核，provisional 为暂定验证。 */
+/** 素材来源可信层级。custom_verified 为基础稳妥动作，优先推荐；provisional_verified 为进阶动作。 */
 export type SourceTag = "custom_verified" | "provisional_verified";
 
 /** 年龄段，影响后续个性化（首版仅作记录与校验）。 */
@@ -33,14 +33,21 @@ export interface Material {
   focus: Focus;
   title: string;
   sourceTag: SourceTag;
-  /** 可追溯的视频证据来源标识。 */
-  awemeId: string;
-  videoUrl: string;
-  /** 置信度 0-1，用于排序。 */
   confidence: number;
   stage: Stage;
-  /** 训练剂量与安全提示文本。 */
+  /** 训练剂量（做几组几次）。 */
   dosage: string;
+  /** 动作要领，分步骤说明怎么做。 */
+  cues: string[];
+  /** 注意事项与禁忌。 */
+  precautions: string;
+  /** 抖音示范搜索关键词，用于生成可点开的搜索链接。 */
+  demoSearch: string;
+}
+
+/** 由搜索关键词生成抖音搜索链接，点开即可找到相关示范视频。 */
+export function douyinSearchUrl(query: string): string {
+  return `https://www.douyin.com/search/${encodeURIComponent(query)}`;
 }
 
 /** 单项分区测试定义（题目）。 */
@@ -91,8 +98,9 @@ export interface PlanItem {
   stage: Stage;
   dosage: string;
   sourceTag: SourceTag;
-  awemeId: string;
-  videoUrl: string;
+  cues: string[];
+  precautions: string;
+  demoSearch: string;
   confidence: number;
 }
 
@@ -135,8 +143,7 @@ export interface CaseResult {
   evidence: Array<{
     id: string;
     title: string;
-    awemeId: string;
-    videoUrl: string;
+    demoSearch: string;
     sourceTag: SourceTag;
     confidence: number;
   }>;
